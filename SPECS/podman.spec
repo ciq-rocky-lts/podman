@@ -14,7 +14,7 @@ GO111MODULE=off go build -buildmode pie -compiler gc -tags="rpm_crashtraceback $
 Epoch: 5
 Name: podman
 Version: 5.4.0
-Release: 13.3%{?dist}
+Release: 13.4%{?dist}
 Summary: Manage Pods, Containers and Container Images
 License: Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND MPL-2.0
 URL: https://%{name}.io/
@@ -46,6 +46,11 @@ Patch7:  podman-5.4.0-CVE-2026-39829.patch
 Patch8:  podman-5.4.0-CVE-2026-39830.patch
 Patch9:  podman-5.4.0-CVE-2026-39832.patch
 Patch10:  podman-5.4.0-CVE-2026-39835.patch
+# CVE-2026-57231 — upstream containers/podman 85832029 (cherry-pick 6c431b73), adapted to 5.4.0
+Patch11: podman-5.4.0-CVE-2026-57231.patch
+# CVE-2026-34986 — upstream go-jose 0246416 (v3) / 0e59876 (v4), re-rooted to vendor/
+Patch12: podman-5.4.0-CVE-2026-34986-v3.patch
+Patch13: podman-5.4.0-CVE-2026-34986-v4.patch
 # https://fedoraproject.org/wiki/PackagingDrafts/Go#Go_Language_Architectures
 ExclusiveArch: %{go_arches}
 Provides: %{name}-manpages = %{epoch}:%{version}-%{release}
@@ -391,6 +396,9 @@ fi
 
 %changelog
 
+* Thu Nov 26 2026 Jason Rodriguez <jrodriguez@ciq.com> - 5:5.4.0-13.4
+- Fix CVE-2026-57231
+- Fix CVE-2026-34986
 * Wed Nov 25 2026 Jason Rodriguez <jrodriguez@ciq.com> - 5:5.4.0-13.3
 - Fix CVE-2026-39829
 - Fix CVE-2026-39830
